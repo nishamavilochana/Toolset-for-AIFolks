@@ -1,2 +1,3 @@
 # Toolset-for-AIFolks
-AI/ML tools
+
+Set of tools might useful for AI development.

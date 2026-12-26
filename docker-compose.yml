@@ -1,0 +1,35 @@
+services:
+  mlflow:
+      image: ghcr.io/mlflow/mlflow:latest
+      container_name: mlflow-container
+      volumes:
+        - ./mlflow_data:/mlflow
+      ports:
+        - 5000:5000
+      command: >
+        mlflow server
+        --host 0.0.0.0
+        --port 5000
+        --backend-store-uri sqlite:////mlflow/mlflow.db
+        --default-artifact-root /mlflow/artifacts
+      restart: unless-stopped 
+
+
+  it-tools:
+    image: ghcr.io/corentinth/it-tools:latest
+    container_name: common-it-tools-container
+    ports:
+      - 5001:80
+    restart: unless-stopped
+
+  label-studio:
+    command: 'label-studio --log-level DEBUG'
+    image: 'heartexlabs/label-studio:latest'
+    container_name: label-studio-container
+    environment:
+      LABEL_STUDIO_HOST: "http://localhost:5002"
+    volumes:
+        - ./labelstudiodata:/label-studio/data
+    ports:
+      - 5002:8080
+    restart: unless-stopped 
